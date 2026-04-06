@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiệp Cưới | Minh & Anh</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#a67c52", // Màu nâu vàng sang trọng
+              secondary: "#f7f4ef", // Màu nền kem
+              accent: "#e2d3c3",
+              textMain: "#333333",
+            },
+            fontFamily: {
+              cursive: ['"Great Vibes"', "cursive"],
+              serif: ['"Playfair Display"', "serif"],
+              sans: ['"Quicksand"', "sans-serif"],
+            },
+            animation: {
+              "spin-slow": "spin 4s linear infinite",
+              "fade-in": "fadeIn 1.5s ease-out",
+              "slide-up": "slideUp 1s ease-out",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+              slideUp: {
+                "0%": { transform: "translateY(30px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Custom Styles for specific fine-tuning */
+      body {
+        background-color: #fcfbf9;
+        color: #333;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* Glassmorphism for cards */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Parallax Background */
+      .parallax-bg {
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+
+      /* Music Player Button Pulse */
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(0.8);
+          box-shadow: 0 0 0 0 rgba(166, 124, 82, 0.7);
+        }
+        70% {
+          transform: scale(1);
+          box-shadow: 0 0 0 15px rgba(166, 124, 82, 0);
+        }
+        100% {
+          transform: scale(0.8);
+          box-shadow: 0 0 0 0 rgba(166, 124, 82, 0);
+        }
+      }
+      .music-playing {
+        animation: spin 4s linear infinite;
+      }
+      .music-pulse {
+        animation: pulse-ring 2s infinite;
+      }
+
+      /* Make sure canvas doesn't block clicks */
+      #falling-canvas {
+        pointer-events: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 40; /* Below music button, above background */
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased text-textMain relative">
+    <!-- Hiệu ứng rơi (Trái tim/Cánh hoa) -->
+    <canvas id="falling-canvas"></canvas>
+
+    <!-- Nút phát nhạc -->
+    <div
+      id="music-container"
+      class="fixed bottom-6 right-6 z-50 flex items-center justify-center cursor-pointer transition-transform hover:scale-110"
+    >
+      <div
+        class="absolute w-12 h-12 rounded-full music-pulse border-2 border-primary"
+      ></div>
+      <div
+        id="music-btn"
+        class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-xl text-primary text-xl z-10"
+      >
+        <i class="fas fa-music"></i>
+      </div>
+      <!-- NHẠC NỀN: Thay link file mp3 của bạn vào src bên dưới -->
+      <audio id="bg-audio" loop preload="auto">
+        <source src="audio/MaiMaiBenNhau.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <!-- 1. Hero Section (Trang bìa) -->
+    <section
+      class="relative h-screen flex items-center justify-center parallax-bg text-white"
+      style="background-image: url(&quot;image/taw09041.jpg&quot;)"
+    >
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+
+      <div
+        class="relative z-10 text-center px-4 animate-fade-in flex flex-col items-center"
+      >
+        <h3
+          class="font-serif tracking-[0.2em] text-sm md:text-lg uppercase mb-4 text-accent"
+        >
+          Save the Date
+        </h3>
+        <div
+          class="font-cursive text-6xl md:text-8xl mb-4 text-white drop-shadow-lg"
+        >
+          Quyết
+          <span class="text-primary text-4xl md:text-6xl mx-2">&</span> Yến
+        </div>
+        <p
+          class="font-serif italic text-lg md:text-2xl mt-4 border-b border-accent pb-2 inline-block"
+        >
+          20 . 04 . 2026
+        </p>
+        <p class="mt-6 text-sm md:text-base max-w-md mx-auto font-light">
+          Chúng tôi rất vui mừng được mời bạn đến dự lễ cưới.
+        </p>
+
+        <a
+          href="#events"
+          class="mt-10 inline-block bg-primary text-white font-serif py-3 px-8 rounded-full hover:bg-white hover:text-primary transition duration-300 shadow-lg uppercase text-sm tracking-wider"
+        >
+          Xem Lịch Trình
+        </a>
+      </div>
+
+      <!-- Mũi tên trượt xuống -->
+      <div
+        class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10 text-white opacity-70"
+      >
+        <i class="fas fa-chevron-down text-2xl"></i>
+      </div>
+    </section>
+
+    <!-- 2. Couple Section (Cô dâu - Chú rể) -->
+    <section id="couple" class="py-20 px-4 md:px-0 bg-secondary relative">
+      <div class="container mx-auto max-w-5xl">
+        <div class="text-center mb-16 animate-slide-up">
+          <h2 class="font-cursive text-5xl md:text-6xl text-primary mb-2">
+            Chú Rể & Cô Dâu
+          </h2>
+          <div class="w-24 h-1 bg-primary mx-auto opacity-50"></div>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row justify-center items-center gap-10 md:gap-20"
+        >
+          <!-- Chú rể -->
+          <div class="text-center w-full md:w-1/3">
+            <div
+              class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden mx-auto mb-6 border-4 border-white shadow-xl p-1"
+            >
+              <img
+                src="image/TAW00023.jpg"
+                alt="Chú Rể"
+                class="w-full h-full object-cover rounded-full"
+              />
+            </div>
+            <h3 class="font-serif text-2xl font-bold mb-1">Quyết</h3>
+          </div>
+
+          <!-- Chữ Và -->
+          <div class="hidden md:flex flex-col items-center justify-center">
+            <div class="h-20 w-px bg-primary opacity-30 mb-4"></div>
+            <i class="fas fa-heart text-primary text-3xl animate-pulse"></i>
+            <div class="h-20 w-px bg-primary opacity-30 mt-4"></div>
+          </div>
+
+          <!-- Cô dâu -->
+          <div class="text-center w-full md:w-1/3">
+            <div
+              class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden mx-auto mb-6 border-4 border-white shadow-xl p-1"
+            >
+              <img
+                src="image/TAW09775.jpg"
+                alt="Cô Dâu"
+                class="w-full h-full object-cover rounded-full"
+              />
+            </div>
+            <h3 class="font-serif text-2xl font-bold mb-1">Yến</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Countdown Section -->
+    <section
+      class="py-20 parallax-bg relative text-white"
+      style="background-image: url(&quot;image/TAW09432.jpg&quot;)"
+    >
+      <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+      <div class="relative z-10 container mx-auto text-center px-4">
+        <i class="far fa-clock text-4xl text-primary mb-4"></i>
+        <h2 class="font-serif text-3xl md:text-4xl mb-10">
+          Cùng Đếm Ngược Thời Gian
+        </h2>
+
+        <div
+          id="countdown"
+          class="flex justify-center gap-4 md:gap-8 max-w-2xl mx-auto"
+        >
+          <div
+            class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-4 md:p-6 w-20 md:w-28 text-center border border-white border-opacity-30 shadow-lg"
+          >
+            <div
+              id="days"
+              class="text-3xl md:text-5xl font-serif font-bold text-primary"
+            >
+              00
+            </div>
+            <div class="text-xs md:text-sm uppercase tracking-wider mt-2">
+              Ngày
+            </div>
+          </div>
+          <div
+            class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-4 md:p-6 w-20 md:w-28 text-center border border-white border-opacity-30 shadow-lg"
+          >
+            <div
+              id="hours"
+              class="text-3xl md:text-5xl font-serif font-bold text-primary"
+            >
+              00
+            </div>
+            <div class="text-xs md:text-sm uppercase tracking-wider mt-2">
+              Giờ
+            </div>
+          </div>
+          <div
+            class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-4 md:p-6 w-20 md:w-28 text-center border border-white border-opacity-30 shadow-lg"
+          >
+            <div
+              id="minutes"
+              class="text-3xl md:text-5xl font-serif font-bold text-primary"
+            >
+              00
+            </div>
+            <div class="text-xs md:text-sm uppercase tracking-wider mt-2">
+              Phút
+            </div>
+          </div>
+          <div
+            class="bg-white bg-opacity-20 backdrop-blur-md rounded-lg p-4 md:p-6 w-20 md:w-28 text-center border border-white border-opacity-30 shadow-lg"
+          >
+            <div
+              id="seconds"
+              class="text-3xl md:text-5xl font-serif font-bold text-primary"
+            >
+              00
+            </div>
+            <div class="text-xs md:text-sm uppercase tracking-wider mt-2">
+              Giây
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Events Section (Sự kiện) -->
+    <section id="events" class="py-20 px-4 bg-white relative">
+      <!-- Decoration top -->
+      <div
+        class="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180"
+      >
+        <svg
+          class="relative block w-full h-12 text-secondary"
+          data-name="Layer 1"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1200 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+            fill="currentColor"
+          ></path>
+        </svg>
+      </div>
+
+      <div class="container mx-auto max-w-4xl relative z-10 pt-10">
+        <div class="text-center mb-16">
+          <h2 class="font-cursive text-5xl md:text-6xl text-primary mb-2">
+            Sự Kiện Cưới
+          </h2>
+          <div class="w-24 h-1 bg-primary mx-auto opacity-50"></div>
+          <p class="mt-4 text-gray-500 font-light">
+            Sự hiện diện của bạn là niềm vinh hạnh cho gia đình chúng tôi
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <!-- Tiệc cưới nhà Gái -->
+          <div
+            style="height: 260px"
+            class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
+          >
+            <div
+              class="absolute top-0 right-0 w-20 h-20 bg-primary opacity-10 rounded-bl-full"
+            ></div>
+            <h3 class="font-serif text-2xl font-bold mb-2">
+              Tiệc Cưới Nhà Gái
+            </h3>
+            <ul class="text-gray-600 space-y-4 mb-8">
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-calendar-alt text-primary"></i>
+                <span>Chủ Nhật, 19/04/2026</span>
+              </li>
+              <span class="italic">(Tức Ngày 03 Tháng 03 Năm Bính Ngọ)</span>
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-clock text-primary"></i>
+                <span>16:00 Chiều</span>
+              </li>
+              <li class="flex items-start justify-center gap-2">
+                <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                <span class="max-w-[200px]">Tại Tư Gia Nhà Gái</span>
+              </li>
+              <span class="max-w-[200px]"
+                >Xóm Phú Hậu - Thụy Vân - TP Việt Trì - Tỉnh Phú Thọ</span
+              >
+            </ul>
+          </div>
+          <!-- Tiệc cưới nhà gái -->
+          <div
+            style="height: 260px"
+            class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
+          >
+            <div
+              class="absolute top-0 right-0 w-20 h-20 bg-primary opacity-10 rounded-bl-full"
+            ></div>
+            <h3 class="font-serif text-2xl font-bold mb-2">
+              Tiệc Cưới Nhà Trai
+            </h3>
+            <ul class="text-gray-600 space-y-4 mb-8">
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-calendar-alt text-primary"></i>
+                <span>Chủ Nhật, 19/04/2026</span>
+              </li>
+              <span class="italic">(Tức Ngày 03 Tháng 03 Năm Bính Ngọ)</span>
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-clock text-primary"></i>
+                <span>16:00 Chiều</span>
+              </li>
+              <li class="flex items-start justify-center gap-2">
+                <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                <span class="max-w-[200px]">UBND xã Tiên Phương</span>
+              </li>
+              <span class="max-w-[200px]">Chương Mỹ - Hà Nội </span>
+            </ul>
+          </div>
+          <!-- Lễ vu quy -->
+          <div
+            style="height: 260px"
+            class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
+          >
+            <div
+              class="absolute top-0 right-0 w-20 h-20 bg-primary opacity-10 rounded-bl-full"
+            ></div>
+            <h3 class="font-serif text-2xl font-bold mb-2">Lễ Vu Quy</h3>
+            <ul class="text-gray-600 space-y-4 mb-8">
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-calendar-alt text-primary"></i>
+                <span>Thứ 2, 20/04/2026</span>
+              </li>
+              <span class="italic">(Tức Ngày 04 Tháng 03 Năm Bính Ngọ)</span>
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-clock text-primary"></i>
+                <span>08:30 Sáng</span>
+              </li>
+              <li class="flex items-start justify-center gap-2">
+                <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                <span class="max-w-[200px]">Tại Tư Gia Nhà Gái </span>
+              </li>
+              <span class="max-w-[200px]"
+                >Xóm Phú Hậu - Thụy Vân - TP Việt Trì - Tỉnh Phú Thọ
+              </span>
+            </ul>
+          </div>
+          <!-- Lễ Thành Hôn -->
+          <div
+            style="height: 260px"
+            class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
+          >
+            <div
+              class="absolute top-0 right-0 w-20 h-20 bg-primary opacity-10 rounded-bl-full"
+            ></div>
+            <h3 class="font-serif text-2xl font-bold mb-2">Lễ Thành Hôn</h3>
+            <ul class="text-gray-600 space-y-4 mb-8">
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-calendar-alt text-primary"></i>
+                <span>Chủ Nhật, 20/04/2026</span>
+              </li>
+              <span class="italic">(Tức Ngày 04 Tháng 03 Năm Bính Ngọ)</span>
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-clock text-primary"></i>
+                <span>11:00 Sáng</span>
+              </li>
+              <li class="flex items-start justify-center gap-2">
+                <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                <span class="max-w-[200px]">Tại Tư Gia Nhà Trai </span>
+              </li>
+              <span class="max-w-[200px]"
+                >Quyết Tiến - Tiên Phương - Chương Mỹ - Hà Nội
+              </span>
+            </ul>
+          </div>
+
+          <!-- Tiệc Cưới -->
+          <!-- <div
+            class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
+          >
+            <div
+              class="absolute top-0 right-0 w-20 h-20 bg-primary opacity-10 rounded-bl-full"
+            ></div>
+            <i class="fas fa-glass-cheers text-4xl text-primary mb-4 block"></i>
+            <h3 class="font-serif text-2xl font-bold mb-2">Tiệc Cưới</h3>
+            <p
+              class="text-sm font-semibold text-gray-600 mb-6 uppercase tracking-widest border-b border-gray-200 pb-2 inline-block"
+            >
+              Nhà Hàng
+            </p>
+
+            <ul class="text-gray-600 space-y-4 mb-8">
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-calendar-alt text-primary"></i>
+                <span>Chủ Nhật, 15/10/2026</span>
+              </li>
+              <li class="flex items-center justify-center gap-2">
+                <i class="far fa-clock text-primary"></i>
+                <span>18:00 Chiều</span>
+              </li>
+              <li class="flex items-start justify-center gap-2">
+                <i class="fas fa-map-marker-alt text-primary mt-1"></i>
+                <span class="max-w-[200px]"
+                  >Trung Tâm Tiệc Cưới Luxury, Quận 3, TP. HCM</span
+                >
+              </li>
+            </ul>
+
+            <a
+              href="#"
+              class="inline-block border border-primary text-primary px-6 py-2 rounded-full hover:bg-primary hover:text-white transition text-sm"
+              >Xem Bản Đồ</a
+            >
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Gallery Section (Album) -->
+    <section class="py-20 px-4 bg-secondary">
+      <div class="container mx-auto max-w-6xl">
+        <div class="text-center mb-12">
+          <h2 class="font-cursive text-5xl md:text-6xl text-primary mb-2">
+            Album Hình Cưới
+          </h2>
+          <div class="w-24 h-1 bg-primary mx-auto opacity-50"></div>
+        </div>
+
+        <!-- Grid ảnh Masonry layout giả lập -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div class="overflow-hidden rounded-lg shadow-sm group">
+            <img
+              src="image/TAW08792.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg shadow-sm group md:row-span-2">
+            <img
+              src="image/TAW08745.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg shadow-sm group">
+            <img
+              src="image/TAW08614.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg shadow-sm group">
+            <img
+              src="image/TAW08872.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg shadow-sm group">
+            <img
+              src="image/TAW08934.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <!-- đỏ -->
+          <div class="overflow-hidden rounded-lg shadow-sm group">
+            <img
+              src="image/TAW09270.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg shadow-sm group md:row-span-2">
+            <img
+              src="image/TAW09305.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg shadow-sm group">
+            <img
+              src="image/TAW09372.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg shadow-sm group">
+            <img
+              src="image/TAW09551.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+          <div class="overflow-hidden rounded-lg shadow-sm group">
+            <img
+              src="image/TAW09337.jpg"
+              alt="Wedding"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500 cursor-pointer"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Guestbook / Form Lời Chúc -->
+    <section class="py-20 px-4 bg-white relative">
+      <div
+        class="container mx-auto max-w-3xl glass-card rounded-3xl p-8 md:p-12 shadow-2xl relative z-10 border-t-4 border-primary"
+      >
+        <div class="text-center mb-10">
+          <i class="far fa-envelope-open text-4xl text-primary mb-4 block"></i>
+          <h2 class="font-serif text-3xl font-bold mb-2">Hộp Mừng Cưới</h2>
+        </div>
+
+        <div
+          class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16"
+        >
+          <div class="w-60 h-100 flex flex-col items-center">
+            <img
+              src="./image/qrcr.jpg"
+              alt="qrcr"
+              class="w-full h-full rounded-2xl shadow-lg border-2 border-gray-50 p-2"
+            />
+            <p class="mt-3 font-medium text-gray-600">Mừng cưới Chú rể</p>
+          </div>
+
+          <div class="w-60 h-100 flex flex-col items-center">
+            <img
+              src="./image/qrcd.jpg"
+              alt="qrcd"
+              class="w-full h-full object-cover rounded-2xl shadow-lg border-2 border-gray-50 p-2"
+            />
+            <p class="mt-3 font-medium text-gray-600">Mừng cưới Cô dâu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-textMain text-white py-10 text-center">
+      <h2 class="font-cursive text-4xl mb-4">
+        Quyết <span style="font-size: 26px">❤</span> Yến
+      </h2>
+      <p class="font-serif italic text-gray-400 text-sm mb-6">
+        "Hạnh phúc không phải là điểm đến, mà là hành trình chúng ta cùng đi."
+      </p>
+      <div class="w-16 h-px bg-gray-600 mx-auto mb-6"></div>
+      <!-- <p class="text-xs text-gray-500 font-sans">
+        &copy; 2026 Wedding Invitation. All rights reserved.
+      </p> -->
+    </footer>
+
+    <!-- JavaScript Xử lý Logic -->
+    <script>
+      // ----------------------------------------------------
+      // 1. MUSIC PLAYER LOGIC
+      // ----------------------------------------------------
+      const musicContainer = document.getElementById("music-container");
+      const musicBtn = document.getElementById("music-btn");
+      const audio = document.getElementById("bg-audio");
+      const icon = musicBtn.querySelector("i");
+      let isPlaying = false;
+
+      // Auto-play attempt on first user interaction (browsers block auto-play without interaction)
+      document.body.addEventListener(
+        "click",
+        function initAudio() {
+          if (!isPlaying) {
+            togglePlay();
+          }
+          // Remove listener after first interaction
+          document.body.removeEventListener("click", initAudio);
+        },
+        { once: true },
+      );
+
+      musicContainer.addEventListener("click", (e) => {
+        e.stopPropagation(); // Ngăn sự kiện lan truyền lên body
+        togglePlay();
+      });
+
+      function togglePlay() {
+        if (isPlaying) {
+          audio.pause();
+          icon.classList.remove("fa-music");
+          icon.classList.add("fa-play");
+          musicBtn.classList.remove("music-playing");
+          document.querySelector(".music-pulse").style.animationPlayState =
+            "paused";
+        } else {
+          audio.play().catch((e) => console.log("Lỗi autoplay: " + e));
+          icon.classList.remove("fa-play");
+          icon.classList.add("fa-music");
+          musicBtn.classList.add("music-playing");
+          document.querySelector(".music-pulse").style.animationPlayState =
+            "running";
+        }
+        isPlaying = !isPlaying;
+      }
+
+      // ----------------------------------------------------
+      // 2. COUNTDOWN TIMER LOGIC
+      // ----------------------------------------------------
+      // Đặt ngày cưới: Năm, Tháng (0-11, tức là trừ 1), Ngày, Giờ, Phút
+      const weddingDate = new Date(2026, 3, 20, 11, 0, 0).getTime(); // 20 Tháng 4 năm 2026
+
+      const timer = setInterval(function () {
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        // Tính toán thời gian
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Cập nhật DOM, thêm số 0 ở trước nếu < 10
+        document.getElementById("days").innerText =
+          days < 10 ? "0" + days : days;
+        document.getElementById("hours").innerText =
+          hours < 10 ? "0" + hours : hours;
+        document.getElementById("minutes").innerText =
+          minutes < 10 ? "0" + minutes : minutes;
+        document.getElementById("seconds").innerText =
+          seconds < 10 ? "0" + seconds : seconds;
+
+        // Nếu qua ngày cưới
+        if (distance < 0) {
+          clearInterval(timer);
+          document.getElementById("countdown").innerHTML =
+            "<div class='text-2xl font-serif text-white bg-primary py-3 px-6 rounded-lg'>Lễ Cưới Đang Diễn Ra!</div>";
+        }
+      }, 1000);
+
+      // ----------------------------------------------------
+      // 3. FALLING PETALS/HEARTS EFFECT (CANVAS JS)
+      // ----------------------------------------------------
+      const canvas = document.getElementById("falling-canvas");
+      const ctx = canvas.getContext("2d");
+
+      let width, height, particles;
+
+      // Cấu hình hạt rơi
+      const particleCount = 40; // Số lượng cánh hoa/trái tim
+      const colors = ["#f7d7d9", "#fbe1e3", "#ffd1d4", "#ffffff"]; // Màu hồng pastel nhạt và trắng
+
+      function initCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        particles = [];
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height - height;
+          this.size = Math.random() * 8 + 4;
+          this.speedY = Math.random() * 1 + 0.5; // Tốc độ rơi rọc
+          this.speedX = Math.random() * 1 - 0.5; // Gió thổi ngang
+          this.color = colors[Math.floor(Math.random() * colors.length)];
+          this.rotation = Math.random() * 360;
+          this.rotationSpeed = (Math.random() * 2 - 1) * 2;
+
+          // Quyết định hình dạng (hình tròn cánh hoa hoặc hình trái tim)
+          this.isHeart = Math.random() > 0.5;
+        }
+
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5; // Lắc lư theo hình sin
+          this.rotation += this.rotationSpeed;
+
+          // Reset khi rơi quá màn hình
+          if (this.y > height + 20) {
+            this.y = -20;
+            this.x = Math.random() * width;
+          }
+          // Wrap left/right
+          if (this.x > width + 20) this.x = -20;
+          if (this.x < -20) this.x = width + 20;
+        }
+
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate((this.rotation * Math.PI) / 180);
+
+          ctx.fillStyle = this.color;
+          ctx.globalAlpha = 0.7; // Hơi trong suốt
+
+          if (this.isHeart) {
+            // Vẽ hình trái tim
+            ctx.beginPath();
+            const topCurveHeight = this.size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(
+              0,
+              0,
+              -this.size / 2,
+              0,
+              -this.size / 2,
+              topCurveHeight,
+            );
+            ctx.bezierCurveTo(
+              -this.size / 2,
+              this.size * 0.7,
+              0,
+              this.size,
+              0,
+              this.size * 1.2,
+            );
+            ctx.bezierCurveTo(
+              0,
+              this.size,
+              this.size / 2,
+              this.size * 0.7,
+              this.size / 2,
+              topCurveHeight,
+            );
+            ctx.bezierCurveTo(this.size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.fill();
+          } else {
+            // Vẽ cánh hoa (Oval)
+            ctx.beginPath();
+            ctx.ellipse(0, 0, this.size / 2, this.size, 0, 0, 2 * Math.PI);
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+      }
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach((p) => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animateCanvas);
+      }
+
+      // Khởi tạo
+      window.addEventListener("resize", initCanvas);
+      initCanvas();
+      animateCanvas();
+    </script>
+  </body>
+</html>
