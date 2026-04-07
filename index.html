@@ -343,7 +343,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
           <!-- Tiệc cưới nhà Gái -->
           <div
-            style="height: 300px"
+            style="height: 320px"
             class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
           >
             <div
@@ -369,11 +369,19 @@
               <span class="max-w-[200px]"
                 >Phú Hậu - Thụy Vân - TP Việt Trì - Tỉnh Phú Thọ</span
               >
+              <div style="margin: 0">
+                <a
+                  href="https://maps.app.goo.gl/a6JszgsbA9sFLLjKA"
+                  target="_blank"
+                  class="text-primary hover:underline"
+                  >Link Google Maps</a
+                >
+              </div>
             </ul>
           </div>
           <!-- Tiệc cưới nhà gái -->
           <div
-            style="height: 300px"
+            style="height: 320px"
             class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
           >
             <div
@@ -397,11 +405,19 @@
                 <span class="max-w-[200px]">UBND xã Tiên Phương</span>
               </li>
               <span class="max-w-[200px]">Chương Mỹ - Hà Nội </span>
+              <div style="margin: 0">
+                <a
+                  href="https://maps.app.goo.gl/6jnH7VcbMTPhreGm9"
+                  target="_blank"
+                  class="text-primary hover:underline"
+                  >Link Google Maps</a
+                >
+              </div>
             </ul>
           </div>
           <!-- Lễ vu quy -->
           <div
-            style="height: 300px"
+            style="height: 320px"
             class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
           >
             <div
@@ -425,11 +441,19 @@
               <span class="max-w-[200px]"
                 >Phú Hậu - Thụy Vân - TP Việt Trì - Tỉnh Phú Thọ
               </span>
+              <div style="margin: 0">
+                <a
+                  href="https://maps.app.goo.gl/a6JszgsbA9sFLLjKA"
+                  target="_blank"
+                  class="text-primary hover:underline"
+                  >Link Google Maps</a
+                >
+              </div>
             </ul>
           </div>
           <!-- Lễ Thành Hôn -->
           <div
-            style="height: 300px"
+            style="height: 320px"
             class="glass-card p-8 rounded-2xl text-center relative overflow-hidden group hover:shadow-2xl transition duration-300 bg-secondary"
           >
             <div
@@ -453,6 +477,14 @@
               <span class="max-w-[200px]"
                 >Quyết Tiến - Tiên Phương - Chương Mỹ - Hà Nội
               </span>
+              <div style="margin: 0">
+                <a
+                  href="https://maps.app.goo.gl/1nCu7PnnDVdt49Gm8"
+                  target="_blank"
+                  class="text-primary hover:underline"
+                  >Link Google Maps</a
+                >
+              </div>
             </ul>
           </div>
 
@@ -649,18 +681,16 @@
       let isPlaying = false;
 
       // Auto-play attempt on first user interaction (browsers block auto-play without interaction)
-      document.body.addEventListener(
-        "click",
-        function initAudio() {
-          if (!isPlaying) {
-            togglePlay();
-          }
-          // Remove listener after first interaction
-          document.body.removeEventListener("click", initAudio);
-        },
-        { once: true },
-      );
+      function initAudio() {
+        audio
+          .play()
+          .then(() => togglePlay())
+          .catch((e) => console.log("Bị chặn:", e));
 
+        document.removeEventListener("pointerdown", initAudio);
+      }
+
+      document.addEventListener("pointerdown", initAudio);
       musicContainer.addEventListener("click", (e) => {
         e.stopPropagation(); // Ngăn sự kiện lan truyền lên body
         togglePlay();
